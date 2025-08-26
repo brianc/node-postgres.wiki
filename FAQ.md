@@ -7,9 +7,8 @@ The row object has properties which align to the column names returned from the 
 Given a table users with columns 'name' and 'age' doing `select * from users` would return you a result object with an array of row objects.  Each row object would have the properties `name` and `age`.  Example:
 
 ```js
-client.query('SELECT * FROM users', function(err, result) {
-  console.log('name: %s and age: %d', result.rows[0].name, result.rows[0].age);
-});
+const result = await client.query('SELECT * FROM users');
+console.log('name: %s and age: %d', result.rows[0].name, result.rows[0].age);
 ```
 
 ### Can I iterate across the columns in the recordset to dynamically display column names?
